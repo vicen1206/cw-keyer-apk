@@ -19,7 +19,7 @@ jobs:
           python-version: "3.11"
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "17"
@@ -28,7 +28,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev libltdl-dev ccache
-          pip install --upgrade pip wheel setuptools cython==0.29.36 buildozer
+          pip install --upgrade pip wheel setuptools cython==3.1.0 buildozer
 
       - name: Cache Buildozer SDK, NDK and p4a
         uses: actions/cache@v4
@@ -36,9 +36,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer
-          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v2
           restore-keys: |
-            buildozer-${{ runner.os }}-
+            buildozer-${{ runner.os }}-v2-
 
       - name: Build APK with Buildozer
         run: buildozer android debug
