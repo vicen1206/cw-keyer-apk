@@ -15,6 +15,8 @@ fullscreen = 0
 android.permissions = android.permission.INTERNET, (name=android.permission.WRITE_EXTERNAL_STORAGE;maxSdkVersion=18)
 android.api = 33
 android.minapi = 24
+android.sdk = 33
+android.build_tools_version = 33.0.2
 android.ndk = 25c
 android.ndk_api = 24
 android.skip_update = False
