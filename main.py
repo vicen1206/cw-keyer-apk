@@ -2,7 +2,12 @@ import random
 import threading
 import time
 import numpy as np
-import sounddevice as sd
+
+try:
+    import sounddevice as sd
+except Exception:
+    sd = None
+
 from kivy.app import App
 from kivy.clock import Clock
 from kivy.uix.boxlayout import BoxLayout
@@ -78,13 +83,16 @@ class KeyerEngine:
         self._thread.start()
 
     def _init_audio_stream(self):
+        if sd is None:
+            self._stream = None
+            return
         try:
             dev_info = sd.query_devices(kind="output")
             if dev_info and dev_info.get("default_samplerate"):
                 self._sr = int(round(dev_info["default_samplerate"]))
             self._stream = sd.OutputStream(
                 samplerate=self._sr,
-                blocksize=256,
+                blocksize=512,
                 channels=1,
                 dtype="float32",
                 callback=self._audio_callback,
@@ -137,7 +145,7 @@ class KeyerEngine:
             try:
                 dot_sec = 1.2 / max(5, self.wpm)
                 for ch in text.upper():
-                    if not self.playing_trainer:
+                    if not self.playing_trainer or not self.running:
                         break
                     if ch == " ":
                         time.sleep(dot_sec * 4.0)
@@ -146,7 +154,7 @@ class KeyerEngine:
                     if not code:
                         continue
                     for sym in code:
-                        if not self.playing_trainer:
+                        if not self.playing_trainer or not self.running:
                             break
                         self.key_down = True
                         dur = (dot_sec * self.dit_factor) if sym == "." else (dot_sec * 3.0 * self.dah_factor)
@@ -628,6 +636,10 @@ class CWAndroidProtoApp(App):
         self.txt_out.text = ""
         self.lbl_symbols.text = "Signos: "
         self.lbl_status.text = "Pantalla limpia"
+
+    def on_pause(self):
+        self.engine.stop_trainer_audio()
+        return True
 
     def on_stop(self):
         if self._auto_next_ev is not None:
