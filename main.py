@@ -1,7 +1,8 @@
+import array
+import math
 import random
 import threading
 import time
-import numpy as np
 
 try:
     import sounddevice as sd
@@ -102,23 +103,29 @@ class KeyerEngine:
             self._stream = None
 
     def _audio_callback(self, outdata, frames, time_info, status):
-        t = np.arange(frames, dtype=np.float32) / self._sr
-        phases = self._phase + 2.0 * np.pi * float(self.freq_hz) * t
-        wave = np.sin(phases).astype(np.float32)
-        self._phase = float((phases[-1] + 2.0 * np.pi * float(self.freq_hz) / self._sr) % (2.0 * np.pi))
-
+        samples = array.array("f")
+        step_env = 0.008
         target = float(self.volume * 0.6) if self.key_down else 0.0
-        env = np.empty(frames, dtype=np.float32)
-        step = 0.008
         curr = self._env
-        for i in range(frames):
+        phase = self._phase
+        phase_inc = 2.0 * math.pi * float(self.freq_hz) / float(self._sr)
+
+        for _ in range(frames):
+            val = math.sin(phase)
+            phase += phase_inc
+            if phase >= 2.0 * math.pi:
+                phase -= 2.0 * math.pi
+
             if curr < target:
-                curr = min(target, curr + step)
+                curr = min(target, curr + step_env)
             elif curr > target:
-                curr = max(target, curr - step)
-            env[i] = curr
+                curr = max(target, curr - step_env)
+
+            samples.append(float(val * curr))
+
+        self._phase = phase
         self._env = curr
-        outdata[:, 0] = (wave * env).astype(np.float32)
+        outdata[:, 0] = samples
 
     def set_touch(self, side, pressed):
         if side == "DIT":
