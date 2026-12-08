@@ -36,9 +36,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer
-          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v2
+          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v3
           restore-keys: |
-            buildozer-${{ runner.os }}-v2-
+            buildozer-${{ runner.os }}-v3-
 
       - name: Build APK with Buildozer
         run: buildozer android debug
