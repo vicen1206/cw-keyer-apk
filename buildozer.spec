@@ -7,7 +7,7 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
 
-requirements = python3,kivy,numpy,charset-normalizer==3.3.2,cython==3.1.0
+requirements = python3,kivy,numpy==1.26.4,charset-normalizer==3.3.2,cython==3.1.0
 
 orientation = portrait
 osx.kivy_version = 2.2.0
