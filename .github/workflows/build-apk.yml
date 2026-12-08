@@ -30,15 +30,15 @@ jobs:
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev libltdl-dev ccache
           pip install --upgrade pip wheel setuptools cython==3.1.0 buildozer
 
-      - name: Cache Buildozer SDK, NDK and p4a
+     - name: Cache Buildozer SDK, NDK and p4a
         uses: actions/cache@v4
         with:
           path: |
             ~/.buildozer
             .buildozer
-          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v4
+          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v5
           restore-keys: |
-            buildozer-${{ runner.os }}-v4-
+            buildozer-${{ runner.os }}-v5-
 
       - name: Build APK with Buildozer
         run: buildozer android debug
