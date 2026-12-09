@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches: [ "main" ]
 
 jobs:
   build:
@@ -36,9 +36,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer
-          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v6
+          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v5
           restore-keys: |
-            buildozer-${{ runner.os }}-v6-
+            buildozer-${{ runner.os }}-v5-
 
       - name: Build APK with Buildozer
         run: buildozer android debug
