@@ -14,7 +14,6 @@ fullscreen = 0
 android.permissions = INTERNET
 android.api = 33
 android.minapi = 24
-android.sdk = 33
 android.build_tools_version = 33.0.2
 android.ndk = 25c
 android.ndk_api = 24
@@ -23,7 +22,7 @@ android.accept_sdk_license = True
 android.archs = arm64-v8a
 android.allow_backup = True
 android.debug_artifact = apk
-
+android.build_tools_version = 33.0.2
 [buildozer]
 
 log_level = 2
