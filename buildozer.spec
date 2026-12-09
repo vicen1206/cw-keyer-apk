@@ -22,7 +22,7 @@ android.accept_sdk_license = True
 android.archs = arm64-v8a
 android.allow_backup = True
 android.debug_artifact = apk
-android.build_tools_version = 33.0.2
+
 [buildozer]
 
 log_level = 2
