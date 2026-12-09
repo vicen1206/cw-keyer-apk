@@ -36,14 +36,14 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer
-          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v6
+          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}-v7
           restore-keys: |
-            buildozer-${{ runner.os }}-v6-
+            buildozer-${{ runner.os }}-v7-
 
       - name: Install Android SDK packages (API 33 / Build-Tools 33.0.2)
         run: |
           SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_ROOT/cmdline-tools"
+          mkdir -p "$SDK_ROOT/cmdline-tools" "$SDK_ROOT/tools/bin"
           if [ ! -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
             wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/cmdlinetools.zip
             unzip -q /tmp/cmdlinetools.zip -d /tmp/cmdlinetools_extracted
@@ -51,6 +51,7 @@ jobs:
             mv /tmp/cmdlinetools_extracted/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
             rm -rf /tmp/cmdlinetools.zip /tmp/cmdlinetools_extracted
           fi
+          ln -sf "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "$SDK_ROOT/tools/bin/sdkmanager"
           yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" \
             "platform-tools" \
             "platforms;android-33" \
